@@ -39,6 +39,8 @@ Por que o 301 e o noindex estão em dois lugares (o worker não vê arquivo est�
 
 - **Cloudflare:** a regra de Single Redirect na zona (fase `http_request_dynamic_redirect`) faz o 301 de www e http também para PDFs e imagens.
   Adicione regras com create-rule e nunca troque o ruleset inteiro por PUT: a regra desativada `molt-token-redirect` tem de continuar lá.
+  Bloqueio de bots de IA desligado (conferido em 2026-11-29 por `botManagementForAZoneGetConfig`: `ai_bots_protection`, `ai_search`, `ai_user` e `ai_training` em `disabled`).
+  Não ligue: robô de IA bloqueado não cita o site.
 - **Google Search Console:** verificado por DNS (registro TXT `google-site-verification`) em 2026-11-28.
 - **Bing Webmaster Tools:** importado do Search Console em 2026-11-28. O índice do Bing também alimenta o DuckDuckGo e parte da busca do ChatGPT.
 - **Brave Search:** não tem painel. O pedido de visita é feito em https://search.brave.com/submit-url (homes PT e EN). Para conferir se entrou: `site:evertonresende.com` em search.brave.com.
