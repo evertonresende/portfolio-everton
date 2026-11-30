@@ -1,7 +1,7 @@
 # SEO do evertonresende.com
 
 O que está no ar, onde mora no código, o que foi feito fora do repo e o que falta.
-Estado de 2026-11-28 (deploys `deploy-20261128-101554` e `deploy-20261128-172915`).
+Estado de 2026-11-30 (último deploy: versão `689b2af7-30ec-45a6-89a8-fcc8059090f7`, com os 301 das URLs antigas).
 
 ## Regra que vale para tudo: o mesmo cargo em todo lugar
 
@@ -68,7 +68,26 @@ O relatório "Por que as páginas não foram indexadas" trazia quatro motivos. O
 
 As 8 URLs do sitemap respondem 200 com canonical, hreflang e o texto no HTML para o Googlebot (conferido em 2026-11-30).
 
-Próximo passo, fora do repo: no Search Console, inspecionar as 8 URLs do sitemap e pedir indexação, uma por uma. Para os 6 cases, o que muda o jogo é link de fora apontando para eles: post no LinkedIn, cópia no dev.to com canonical para o site e README do GitHub.
+### O que fazer no Search Console (manual)
+
+1. **Inspeção de URL** (barra do topo): colar a URL, aguardar a análise e clicar em "Solicitar indexação". A cota é de ~10 por dia; as 8 do sitemap cabem numa rodada:
+   ```
+   https://evertonresende.com
+   https://evertonresende.com/en
+   https://evertonresende.com/projects/coppay
+   https://evertonresende.com/en/projects/coppay
+   https://evertonresende.com/projects/tazz
+   https://evertonresende.com/en/projects/tazz
+   https://evertonresende.com/projects/dental-smart
+   https://evertonresende.com/en/projects/dental-smart
+   ```
+2. **Indexação › Sitemaps:** `https://evertonresende.com/sitemap.xml` com status "Êxito" e 8 URLs descobertas. Se não estiver listado, envie.
+3. **Não valide** "Página com redirecionamento" nem "Página alternativa com tag canônica adequada": são informativos e não têm correção a validar. Os 404 somem quando o Google recrawlar e ver o 301. "Rastreada, mas não indexada" também não tem botão de validação.
+4. **Conferir os 404:** clicar na linha "Não encontrado (404)" › "Exemplos". Se aparecer URL fora das cobertas em `LEGACY_PAGES`, adicionar o 301 em `lib/redirects.ts` e o caso em `lib/redirects.test.ts`.
+5. **Bing Webmaster Tools:** repetir o pedido de indexação das 8 URLs. O índice do Bing alimenta o DuckDuckGo e parte da busca do ChatGPT.
+6. **Depois de 1 a 2 semanas:** conferir Desempenho › Consultas e o relatório Páginas para ver o que saiu de "não indexada".
+
+Para os 6 cases, o que muda o jogo é link de fora apontando para eles: post no LinkedIn, cópia no dev.to com canonical para o site e README do GitHub.
 
 ## Próximo passo: ranquear por cargo, não só pelo nome
 
