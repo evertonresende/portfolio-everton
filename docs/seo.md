@@ -29,6 +29,7 @@ O `llms.txt` e as versões em Markdown saem de `app/content` sozinhas.
 | Sitemap | `public/sitemap.xml` | Arquivo estático: 8 URLs (a home e 3 cases, em PT e EN), com hreflang. Página nova = entrada nova à mão. |
 | robots.txt | `public/robots.txt` | Libera tudo e aponta o sitemap. Não bloqueie robôs de busca: a busca do Claude usa o índice do Brave. |
 | Domínio único (301) | `lib/redirects.ts` (`canonicalRedirect`), `worker/index.ts` | www e http vão para `https://evertonresende.com` com o mesmo caminho e query, num salto só. |
+| URLs antigas (301) | `lib/redirects.ts` (`legacyRedirect`) | Site de 2018 (`/institucional`, `/portfolio`, `/vamos-conversar`), `/index.html` e currículos em HTML (`/curriculo.html` → PDF) vão para o que ficou no lugar. Testes em `lib/redirects.test.ts`. |
 | noindex nas cópias | `worker/index.ts` e `public/_headers` | `*.workers.dev` (e toda URL de preview) responde `X-Robots-Tag: noindex`. |
 | Imagens de prévia (OG) | `public/og-v2.png`, `public/og-en-v2.png`; fonte em `scripts/og/` | 1200x630. Comando no topo de `scripts/og/render.cjs`. |
 | Markdown para agentes de IA | `lib/markdown.ts` | `/llms.txt`, `/llms-full.txt`, `.md` de cada página (ver `CLAUDE.md`). |
@@ -53,6 +54,21 @@ Por que o 301 e o noindex estão em dois lugares (o worker não vê arquivo est�
 - O JSON-LD é válido nas 8 URLs.
 - Lighthouse local: LCP de 2,6 s, logo acima da meta de 2,5 s do Google.
 - Ainda não verificado: o Rich Results Test do Google.
+
+## Search Console em 2026-11-30
+
+O relatório "Por que as páginas não foram indexadas" trazia quatro motivos. O que cada um é aqui:
+
+| Motivo | Qtd | Leitura |
+|---|---|---|
+| Não encontrado (404) | 2 | URLs antigas do domínio. Os 301 de `lib/redirects.ts` cobrem as conhecidas: site de 2018 (`/institucional`, `/portfolio`, `/vamos-conversar`), `/index.html` e os currículos em HTML (→ PDF). |
+| Página com redirecionamento | 2 | Os cases que saíram (`/projects/sat-bank` e `/projects/softplan`, ainda no índice com o título antigo). Já têm 301; falta o Google recrawlar. Não é erro. |
+| Página alternativa com tag canônica adequada | 1 | Cópia em Markdown de uma página (`/index.md` ou equivalente). É intencional: o header `Link: rel="canonical"` aponta para o HTML. Não é erro. |
+| Rastreada, mas não indexada no momento | 6 | As seis páginas de case (3 cases × PT/EN). Não é erro técnico: o site é novo e os cases ainda não têm links de fora. Sai com autoridade e tempo, não com mudança de código. |
+
+As 8 URLs do sitemap respondem 200 com canonical, hreflang e o texto no HTML para o Googlebot (conferido em 2026-11-30).
+
+Próximo passo, fora do repo: no Search Console, inspecionar as 8 URLs do sitemap e pedir indexação, uma por uma. Para os 6 cases, o que muda o jogo é link de fora apontando para eles: post no LinkedIn, cópia no dev.to com canonical para o site e README do GitHub.
 
 ## Próximo passo: ranquear por cargo, não só pelo nome
 

@@ -11,6 +11,21 @@ test("legacyRedirect manda as páginas que saíram para a seção da home que as
   assert.equal(legacyRedirect("/en/projects/softplan"), "/en#trajetoria");
 });
 
+test("URLs antigas do domínio (site de 2018, /index.html e currículos em HTML) vão para o que ficou no lugar", () => {
+  assert.equal(legacyRedirect("/institucional"), "/#trajetoria");
+  assert.equal(legacyRedirect("/portfolio"), "/#cases");
+  assert.equal(legacyRedirect("/vamos-conversar"), "/#contato");
+  assert.equal(legacyRedirect("/index.html"), "/");
+  assert.equal(legacyRedirect("/curriculo"), "/cv-everton-resende.pdf");
+  assert.equal(legacyRedirect("/curriculo.html"), "/cv-everton-resende.pdf");
+  assert.equal(legacyRedirect("/curriculo-en"), "/cv-everton-resende-en.pdf");
+  assert.equal(legacyRedirect("/curriculo-en.html"), "/cv-everton-resende-en.pdf");
+  // A barra final leva ao mesmo destino.
+  for (const path of ["/institucional/", "/portfolio/", "/vamos-conversar/", "/index.html/", "/curriculo.html/"]) {
+    assert.equal(legacyRedirect(path), legacyRedirect(path.slice(0, -1)), path);
+  }
+});
+
 test("apelidos do llms.txt (singular, .md) vão para o endereço padrão", () => {
   assert.equal(legacyRedirect("/llm.txt"), "/llms.txt");
   assert.equal(legacyRedirect("/llm.md"), "/llms.txt");
@@ -21,7 +36,19 @@ test("apelidos do llms.txt (singular, .md) vão para o endereço padrão", () =>
 });
 
 test("legacyRedirect não mexe em case que existe nem em outra rota", () => {
-  for (const path of ["/", "/en", "/projects/tazz", "/en/projects/dental-smart", "/projects/sat-bank/extra", "/xx/projects/fapam", "/projects/constructor"]) {
+  for (const path of [
+    "/",
+    "/en",
+    "/projects/tazz",
+    "/en/projects/dental-smart",
+    "/projects/sat-bank/extra",
+    "/xx/projects/fapam",
+    "/projects/constructor",
+    "/institucional/extra",
+    "/portfolio-2020",
+    "/curriculo.html.bak",
+    "/en/portfolio",
+  ]) {
     assert.equal(legacyRedirect(path), null, path);
   }
 });
